@@ -4,158 +4,524 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matěj Albert</title>
+    <meta name="description" content="Matěj Albert – weby, aplikace a projekty, na kterých pracuji.">
+    <meta property="og:title" content="Matěj Albert">
+    <meta property="og:description" content="Weby, aplikace a projekty, na kterých pracuji.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://matejalbert.xyz">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            color: #202124;
-            background: #f7f5f0;
-            font-family: Georgia, "Times New Roman", serif;
+            --bg: #0a0b0f;
+            --surface: rgba(255, 255, 255, 0.025);
+            --surface-hover: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+            --text: #e9ebf1;
+            --muted: #99a0ae;
+            --faint: #6b7280;
+            --accent: #818cf8;
+            --accent-2: #22d3ee;
+            --radius: 16px;
+            --maxw: 1000px;
         }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
 
         body {
-            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        main {
-            width: min(680px, calc(100% - 40px));
+        ::selection { background: rgba(129, 140, 248, 0.35); color: #fff; }
+
+        a { color: inherit; text-decoration: none; }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        /* ---- ambient background ---- */
+        .glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .glow-1 {
+            width: 620px; height: 620px;
+            top: -260px; left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(129, 140, 248, 0.5), transparent 70%);
+        }
+        .glow-2 {
+            width: 480px; height: 480px;
+            top: 30%; right: -200px;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.28), transparent 70%);
+            opacity: 0.4;
+        }
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 34px 34px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .wrap {
+            position: relative;
+            z-index: 1;
+            width: min(var(--maxw), calc(100% - 48px));
             margin: 0 auto;
-            padding: 96px 0 72px;
         }
 
-        h1 {
-            margin: 0;
-            font-size: clamp(2.5rem, 8vw, 4.5rem);
-            font-weight: 400;
-            letter-spacing: -0.06em;
+        /* ---- header ---- */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(10, 11, 15, 0.6);
+            border-bottom: 1px solid var(--border);
         }
-
-        .intro {
-            margin: 18px 0 88px;
-            color: #65625d;
-            font-size: 1.15rem;
+        .site-header .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
         }
+        .brand {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 0.98rem;
+        }
+        .site-nav { display: flex; align-items: center; gap: 22px; }
+        .site-nav a {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .site-nav a:hover { color: var(--text); }
 
-        h2 {
-            margin: 0 0 8px;
-            font-size: 1rem;
-            font-weight: 400;
-            letter-spacing: 0.12em;
+        /* ---- hero ---- */
+        .hero {
+            padding: 120px 0 72px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            padding: 7px 15px;
+            border-radius: 999px;
+            margin-bottom: 28px;
+        }
+        .pulse {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 10px #34d399;
+            animation: pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        .hero h1 {
+            font-size: clamp(3rem, 11vw, 6rem);
+            font-weight: 800;
+            letter-spacing: -0.045em;
+            line-height: 1.02;
+            background: linear-gradient(180deg, #ffffff 0%, #c3c9dd 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero .intro {
+            margin: 22px auto 0;
+            max-width: 540px;
+            color: var(--muted);
+            font-size: 1.12rem;
+        }
+        .hero-cta {
+            margin-top: 34px;
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            transition: transform 0.2s, border-color 0.2s, background 0.2s;
+        }
+        .btn:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.2); background: var(--surface-hover); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #6366f1);
+            border-color: transparent;
+            color: #fff;
+        }
+        .btn-primary:hover { border-color: transparent; background: linear-gradient(135deg, #93a0ff, #6366f1); }
+
+        .hero-line {
+            margin: 64px auto 0;
+            width: 90px;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
 
-        .project {
+        /* ---- projects ---- */
+        .projects { padding: 40px 0 40px; scroll-margin-top: 80px; }
+        .section-head {
             display: flex;
             align-items: baseline;
             justify-content: space-between;
-            gap: 24px;
-            padding: 20px 0;
-            border-top: 1px solid #d5d0c7;
+            margin-bottom: 28px;
+        }
+        .section-head h2 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .section-count {
+            font-size: 0.85rem;
+            color: var(--faint);
+            font-variant-numeric: tabular-nums;
         }
 
-        .project:last-child {
-            border-bottom: 1px solid #d5d0c7;
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 18px;
         }
-
-        .project h3 {
-            margin: 0 0 5px;
-            font-size: 1.3rem;
-            font-weight: 400;
-        }
-
-        .project p {
-            margin: 0;
-            color: #65625d;
-        }
-
-        .links {
+        .card {
+            position: relative;
             display: flex;
-            flex-shrink: 0;
-            gap: 16px;
+            flex-direction: column;
+            padding: 26px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            overflow: hidden;
+            transition: transform 0.25s, border-color 0.25s, background 0.25s;
         }
-
-        a {
-            color: #202124;
-            text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
+        .card::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
         }
-
-        a:hover {
-            color: #8c3d2e;
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(129, 140, 248, 0.35);
+            background: var(--surface-hover);
         }
+        .card:hover::before { opacity: 1; }
 
+        .card-top {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            font-size: 1.28rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        .card-index {
+            font-size: 0.8rem;
+            color: var(--faint);
+            font-variant-numeric: tabular-nums;
+        }
+        .card-desc {
+            color: var(--muted);
+            font-size: 0.96rem;
+            flex-grow: 1;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            list-style: none;
+            margin: 18px 0;
+        }
+        .tags li {
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--muted);
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+        .card-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .card-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text);
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: border-color 0.2s, color 0.2s, background 0.2s;
+        }
+        .card-links a:hover {
+            color: #fff;
+            border-color: var(--accent);
+            background: rgba(129, 140, 248, 0.12);
+        }
+        .card-links a .arrow { color: var(--accent); font-size: 0.9em; }
+
+        /* ---- footer ---- */
         footer {
-            margin-top: 56px;
-            color: #65625d;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            padding: 34px 0;
         }
+        .footer-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        .footer-links { display: flex; gap: 20px; }
+        .footer-links a { transition: color 0.2s; }
+        .footer-links a:hover { color: var(--text); }
+
+        /* ---- reveal animation ---- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            transition-delay: calc(var(--i, 0) * 70ms);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
 
         @media (max-width: 560px) {
-            main {
-                padding-top: 56px;
-            }
+            .hero { padding: 84px 0 56px; }
+            .cards { grid-template-columns: 1fr; }
+            .footer-inner { justify-content: center; text-align: center; }
+        }
 
-            .intro {
-                margin-bottom: 56px;
-            }
-
-            .project {
-                display: block;
-            }
-
-            .links {
-                margin-top: 12px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .pulse { animation: none; }
+            .card, .btn { transition: none; }
         }
     </style>
 </head>
 <body>
-    <main>
-        <h1>Matěj Albert</h1>
-        <p class="intro">Weby, projekty a další věci, na kterých pracuju.</p>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="grid-overlay"></div>
 
-        <section aria-labelledby="projects-title">
-            <h2 id="projects-title">Projekty</h2>
-            <div class="project">
-                <div>
-                    <h3>Radio Com</h3>
-                    <p>Webový projekt.</p>
-                </div>
-                <div class="links">
-                    <a href="https://mistrmatej.github.io/radiocom/">Web</a>
-                </div>
-            </div>
-            <div class="project">
-                <div>
-                    <h3>Arduino semafor</h3>
-                    <p>Projekt semaforu postaveného na Arduinu.</p>
-                </div>
-                <div class="links">
-                    <a href="https://mistrmatej.github.io/arduino-semafor/">Web</a>
-                    <a href="https://github.com/mistrmatej/arduino-semafor">GitHub</a>
-                </div>
-            </div>
-            <div class="project">
-                <div>
-                    <h3>MC Insane</h3>
-                    <p>Web pro soukromý Minecraft server TAKTOEINSANE.</p>
-                </div>
-                <div class="links">
-                    <a href="https://mcinsane.vercel.app">Web</a>
-                    <a href="https://github.com/mistrmatej/mcinsane">GitHub</a>
-                </div>
-            </div>
-            <div class="project">
-                <div>
-                    <h3>ClockOnConnect</h3>
-                    <p>Plugin pro OctoPrint se živými hodinami.</p>
-                </div>
-                <div class="links">
-                    <a href="https://github.com/mistrmatej/OctoPrint-ClockOnConnect">GitHub</a>
-                </div>
-            </div>
-        </section>
+    <header class="site-header">
+        <div class="wrap">
+            <a class="brand" href="#top">Matěj Albert</a>
+            <nav class="site-nav">
+                <a href="#projekty">Projekty</a>
+                <a href="https://github.com/mistrmatej" target="_blank" rel="noopener">GitHub ↗</a>
+            </nav>
+        </div>
+    </header>
 
-        <footer>
-            <a href="https://github.com/mistrmatej">GitHub profil</a>
-        </footer>
+    <main id="top">
+        <div class="wrap">
+            <section class="hero">
+                <span class="badge"><span class="pulse"></span>Portfolio</span>
+                <h1>Matěj Albert</h1>
+                <p class="intro">Weby, aplikace a další věci, na kterých pracuju.</p>
+                <div class="hero-cta">
+                    <a class="btn btn-primary" href="#projekty">Prohlédnout projekty</a>
+                    <a class="btn" href="https://github.com/mistrmatej" target="_blank" rel="noopener">GitHub ↗</a>
+                </div>
+                <div class="hero-line"></div>
+            </section>
+
+            <section class="projects" id="projekty">
+                <div class="section-head">
+                    <h2>Projekty</h2>
+                    <span class="section-count">08</span>
+                </div>
+                <div class="cards">
+
+                    <article class="card reveal" style="--i:0">
+                        <div class="card-top">
+                            <h3>Radiocom</h3>
+                            <span class="card-index">01</span>
+                        </div>
+                        <p class="card-desc">Webová aplikace pro přehled radiových spojení.</p>
+                        <ul class="tags"><li>JavaScript</li><li>PWA</li></ul>
+                        <div class="card-links">
+                            <a href="https://radiocom.matejalbert.xyz" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:1">
+                        <div class="card-top">
+                            <h3>Prezentuj Lépe</h3>
+                            <span class="card-index">02</span>
+                        </div>
+                        <p class="card-desc">Interaktivní platforma na učení se prezentovat.</p>
+                        <ul class="tags"><li>HTML</li><li>JavaScript</li></ul>
+                        <div class="card-links">
+                            <a href="https://prezentujlepe.matejalbert.xyz" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:2">
+                        <div class="card-top">
+                            <h3>Radiocom výuka</h3>
+                            <span class="card-index">03</span>
+                        </div>
+                        <p class="card-desc">Výuková varianta Radiocomu pro cvičení a přehled spojení.</p>
+                        <ul class="tags"><li>TypeScript</li></ul>
+                        <div class="card-links">
+                            <a href="https://mistrmatej.github.io/radiocom-vyuka/" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:3">
+                        <div class="card-top">
+                            <h3>unidock</h3>
+                            <span class="card-index">04</span>
+                        </div>
+                        <p class="card-desc">Full-stack aplikace s webem, backendem a Supabase.</p>
+                        <ul class="tags"><li>TypeScript</li><li>Supabase</li></ul>
+                        <div class="card-links">
+                            <a href="https://github.com/mistrmatej/unidock" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:4">
+                        <div class="card-top">
+                            <h3>Terminovka</h3>
+                            <span class="card-index">05</span>
+                        </div>
+                        <p class="card-desc">Aplikace pro správu termínů pro třídu 1.B (SSPŠ).</p>
+                        <ul class="tags"><li>TypeScript</li></ul>
+                        <div class="card-links">
+                            <a href="https://github.com/mistrmatej/Terminovka" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:5">
+                        <div class="card-top">
+                            <h3>MC Insane</h3>
+                            <span class="card-index">06</span>
+                        </div>
+                        <p class="card-desc">Web pro soukromý Minecraft server TAKTOEINSANE.</p>
+                        <ul class="tags"><li>HTML</li></ul>
+                        <div class="card-links">
+                            <a href="https://mcinsane.vercel.app" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+                            <a href="https://github.com/mistrmatej/mcinsane" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:6">
+                        <div class="card-top">
+                            <h3>Arduino semafor</h3>
+                            <span class="card-index">07</span>
+                        </div>
+                        <p class="card-desc">Semafor postavený a nakonfigurovaný na Arduinu.</p>
+                        <ul class="tags"><li>C++</li><li>Arduino</li></ul>
+                        <div class="card-links">
+                            <a href="https://mistrmatej.github.io/arduino-semafor/" target="_blank" rel="noopener">Web <span class="arrow">↗</span></a>
+                            <a href="https://github.com/mistrmatej/arduino-semafor" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                    <article class="card reveal" style="--i:7">
+                        <div class="card-top">
+                            <h3>ClockOnConnect</h3>
+                            <span class="card-index">08</span>
+                        </div>
+                        <p class="card-desc">Plugin pro OctoPrint se živými hodinami.</p>
+                        <ul class="tags"><li>Python</li></ul>
+                        <div class="card-links">
+                            <a href="https://github.com/mistrmatej/OctoPrint-ClockOnConnect" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </div>
     </main>
+
+    <footer>
+        <div class="wrap footer-inner">
+            <div class="footer-links">
+                <a href="https://github.com/mistrmatej" target="_blank" rel="noopener">GitHub</a>
+                <a href="mailto:matej.albert11@gmail.com">Email</a>
+            </div>
+            <span>© 2026 Matěj Albert</span>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var els = document.querySelectorAll(".reveal");
+            if (!("IntersectionObserver" in window)) {
+                els.forEach(function (el) { el.classList.add("visible"); });
+                return;
+            }
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+            els.forEach(function (el) { io.observe(el); });
+        })();
+    </script>
 </body>
 </html>
